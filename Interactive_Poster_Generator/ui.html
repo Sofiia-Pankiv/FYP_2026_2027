@@ -1,0 +1,382 @@
+
+<link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Ubuntu:regular,bold&subset=Latin">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Interactive Poster Generator </title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    @font-face {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Ubuntu'), url(http://example.com/fonts/ubuntu.woff) format('woff');
+    }
+
+    h1, h2{
+      font-family: 'Ubuntu', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #171717;
+      color: #f5f5f5;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      margin: 0 0 22px;
+    }
+
+    h2 {
+      font-size: 13px;
+      margin: 20px 0 12px;
+      color: #e9a1b0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    label {
+      font-family: Open Sans, serif;
+      display: block;
+      margin-bottom: 6px;
+      color: #ddd;
+    }
+
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #252525;
+      color: white;
+      font: Open Sans;
+    }
+
+    input[type="color"] {
+      height: 38px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .field {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shapes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .shape-option {
+      padding: 11px 2px;
+      border: 1px solid #444;
+      border-radius: 7px;
+      background: #252525;
+      color: white;
+      cursor: pointer;
+    }
+
+    .shape-option.active {
+      border-color: #d42c55;
+      background: #491b28;
+    }
+
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .swatch {
+      width: 29px;
+      height: 29px;
+      border: 2px solid #555;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .swatch:focus {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+
+    button {
+      font: Open Sans;
+    }
+
+    .primary, .secondary {
+      width: 100%;
+      padding: 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .primary {
+      background: #a7193f;
+      border: 1px solid #a7193f;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #c52750;
+    }
+
+    .secondary {
+      background: #292929;
+      border: 1px solid #555;
+      color: white;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    #status {
+      color: #e9a1b0;
+      min-height: 18px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Interactive Poster Generator</h1>
+  <p class="subtitle">Create Your Own Inspiration</p>
+
+  <h2>Shape</h2>
+
+  <div class="shapes">
+    <button type="button" class="shape-option active"
+      data-shape="rectangle" aria-pressed="true">▰<br>Rect</button>
+    <button type="button" class="shape-option"
+      data-shape="ellipse" aria-pressed="false">●<br>Circle</button>
+    <button type="button" class="shape-option"
+      data-shape="triangle" aria-pressed="false">▲<br>Triangle</button>
+    <button type="button" class="shape-option"
+      data-shape="diamond" aria-pressed="false">◆<br>Diamond</button>
+  </div>
+
+  <div class="row" style="margin-top: 14px;">
+    <div class="field">
+      <label for="width">Width (px)</label>
+      <input id="width" type="number" min="1" max="2000"
+        value="200">
+    </div>
+    <div class="field">
+      <label for="height">Height (px)</label>
+      <input id="height" type="number" min="1" max="2000"
+        value="150">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="rotation">Rotation (degrees)</label>
+      <input id="rotation" type="number" min="-360" max="360"
+        value="0">
+    </div>
+    <div class="field">
+      <label for="shapeColor">Shape colour</label>
+      <input id="shapeColor" type="color" value="#A7193F">
+    </div>
+  </div>
+
+  <h2>Colour palette</h2>
+  <label>Click a colour to use it for your shape or text.</label>
+  <div class="palette" id="palette"></div>
+
+  <h2>Typography</h2>
+
+  <div class="field" style="margin-bottom: 12px;">
+    <label for="textContent">Your text</label>
+    <input id="textContent" type="text"
+      placeholder="Enter your text here">
+  </div>
+
+  <div class="field" style="margin-bottom: 12px;">
+    <label for="fontFamily">Font family</label>
+    <select id="fontFamily">
+      <option value="Inter">Inter</option>
+      <option value="Roboto">Roboto</option>
+      <option value="Open Sans">Open Sans</option>
+      <option value="Montserrat">Montserrat</option>
+      <option value="Arial">Arial</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="fontSize">Text size (px)</label>
+      <input id="fontSize" type="number" min="1" max="300"
+        value="48">
+    </div>
+    <div class="field">
+      <label for="textColor">Text colour</label>
+      <input id="textColor" type="color" value="#F5F5F5">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="primary" id="createShape">
+      Create shape
+    </button>
+    <button type="button" class="secondary" id="addText">
+      Add text
+    </button>
+  </div>
+
+  <button type="button" class="secondary"
+    id="cancel" style="margin-top: 9px;">
+    Close plugin
+  </button>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script>
+    const paletteColours = [
+      "#A7193F", "#D42C55", "#F2A65A",
+      "#F3E9D2", "#202020", "#537D8D",
+      "#6B8E23", "#6C63FF", "#FFFFFF"
+    ];
+
+    let selectedShape = "rectangle";
+
+    const shapeColor = document.getElementById("shapeColor");
+    const textColor = document.getElementById("textColor");
+    const status = document.getElementById("status");
+
+    // Build the colour palette.
+    const palette = document.getElementById("palette");
+
+    paletteColours.forEach(colour => {
+      const swatch = document.createElement("button");
+      swatch.type = "button";
+      swatch.className = "swatch";
+      swatch.style.backgroundColor = colour;
+      swatch.title = colour;
+      swatch.setAttribute("aria-label", "Select colour " + colour);
+
+      swatch.onclick = () => {
+        shapeColor.value = colour;
+        textColor.value = colour;
+      };
+
+      palette.appendChild(swatch);
+    });
+
+    // Select a shape type.
+    document.querySelectorAll(".shape-option").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedShape = button.dataset.shape;
+
+        document.querySelectorAll(".shape-option").forEach(item => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+
+    function numberValue(id, min, max) {
+      const value = Number(document.getElementById(id).value);
+
+      if (!Number.isFinite(value) || value < min || value > max) {
+        throw new Error(
+          id + " must be between " + min + " and " + max + "."
+        );
+      }
+
+      return value;
+    }
+
+    function sendMessage(message) {
+      try {
+        parent.postMessage({ pluginMessage: message }, "*");
+      } catch (error) {
+        status.textContent = "Could not send the request.";
+      }
+    }
+
+    document.getElementById("createShape").onclick = () => {
+      try {
+        sendMessage({
+          type: "create-shape",
+          shape: selectedShape,
+          width: numberValue("width", 1, 2000),
+          height: numberValue("height", 1, 2000),
+          rotation: numberValue("rotation", -360, 360),
+          color: shapeColor.value
+        });
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    };
+
+    document.getElementById("addText").onclick = () => {
+      try {
+        const content = document.getElementById("textContent").value;
+
+        if (!content.trim()) {
+          status.textContent = "Please enter some text first.";
+          return;
+        }
+
+        sendMessage({
+          type: "add-text",
+          content: content,
+          fontFamily: document.getElementById("fontFamily").value,
+          fontSize: numberValue("fontSize", 1, 300),
+          color: textColor.value
+        });
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    };
+
+    document.getElementById("cancel").onclick = () => {
+      sendMessage({ type: "cancel" });
+    };
+
+    window.onmessage = event => {
+      const message = event.data.pluginMessage;
+
+      if (message && message.type === "status") {
+        status.textContent = message.message;
+      }
+    };
+  </script>
+</body>
+</html>
+
