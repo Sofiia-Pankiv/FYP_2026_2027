@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Creative Mode | IPG</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="create.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body class="create-page">
+
+    <!-- Header -->
+    <header>
+        <a href="index.html">
+            <img src="assets/logo.png" alt="Logo" class="logo">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="create.html">Create</a>
+            <a href="randomise.html">Randomise</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+
+    <main class="creative-workspace">
+
+        <!-- Left side -->
+        <aside class="creative-sidebar">
+
+            <h1>Creative Mode</h1>
+
+            <!-- Tools -->
+            <div class="creative-tools">
+
+                <!-- Colour Picker -->
+                <div class="colour-picker">
+
+                    <h3>Colour</h3>
+
+                    <!-- Main colour selection area -->
+                    <div class="colour-area" id="colourArea">
+                        <div class="colour-area-cursor" id="colourCursor"></div>
+                    </div>
+
+                    <!-- Hue -->
+                    <div class="colour-control">
+                        <label for="hueSlider">Hue</label>
+                        <input
+                            type="range"
+                            id="hueSlider"
+                            min="0"
+                            max="360"
+                            value="0"
+                        >
+                    </div>
+
+                    <!-- Opacity -->
+                    <div class="colour-control">
+                        <label for="opacity">Opacity</label>
+                        <input
+                            type="range"
+                            id="opacity"
+                            min="0"
+                            max="100"
+                            value="100"
+                        >
+                    </div>
+
+                    <!-- Colour values -->
+                    <div class="colour-values">
+                        <div class="colour-preview" id="colourPreview"></div>
+
+                        <label for="hexValue">HEX colour</label>
+                            <input
+                                type="text"
+                                id="hexValue"
+                                value="#FFFFFF"
+                                maxlength="7"
+                                placeholder="#FFFFFF"
+                                title="Enter a HEX colour code"
+                            >
+
+                        <span id="opacityValue">100%</span>
+                    </div>
+
+                        <input
+                        type="hidden"
+                        id="textColour"
+                        value="#ffffff"
+                        title="Currently selected colour"
+                        >
+
+                </div>
+
+
+                <!-- Typography -->
+                <div class="typography">
+
+                    <h3>Typography</h3>
+
+                    <select id="fontFamily">
+                        <option value="Ubuntu">Font</option>
+                        <option value="Open Sans">Open Sans</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Impact">Impact</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                    </select>
+
+                    <select id="fontWeight">
+                        <option value="400">Regular</option>
+                        <option value="700">Bold</option>
+                    </select>
+
+                    <select id="fontSize">
+                        <option value="24">24 px</option>
+                        <option value="36">36 px</option>
+                        <option value="48" selected>Size</option>
+                        <option value="64">64 px</option>
+                        <option value="80">80 px</option>
+                        <option value="100">100 px</option>
+                    </select>
+
+
+                    <div class="text-alignment">
+
+                        <button data-align="left" title="Align left">≡</button>
+                        <button data-align="center" title="Align centre">≡</button>
+                        <button data-align="right" title="Align right">≡</button>
+                        <button data-align="justify" title="Justify">☷</button>
+
+                    </div>
+
+                    <button id="addText" class="add-text">
+                        + Add Text
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Size and Rotation -->
+            <div class="transform-tools">
+
+                <div class="transform-item">
+
+                    <label for="elementSize">
+                        Size: <span id="elementSizeValue">150 px</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="elementSize"
+                        min="10"
+                        max="1000"
+                        value="150"
+                    >
+
+                </div>
+
+                <div class="transform-item">
+
+                    <label for="rotation">
+                        Rotation: <span id="rotationValue">0°</span>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="rotation"
+                        min="-180"
+                        max="180"
+                        value="0"
+                    >
+
+                </div>
+
+            </div>
+
+            
+        <!-- Canvas Background -->
+
+        <section class="background-controls">
+            <h2>Canvas Background</h2>
+
+            <div class="background-options">
+                <label for="canvasBackground">Background Colour</label>
+                <input type="color" id="canvasBackground" value="#eaeaea">
+            </div>
+
+            <button type="button" id="resetCanvasBackground">
+                Reset Background
+            </button>
+        </section>
+                        
+
+
+        <!-- ASSETS -->
+
+        <!-- Basic Shapes -->
+        <section class="basic-shapes">
+
+            <h2>Basic Shapes</h2>
+
+            <div class="shapes-grid">
+
+                <button class="shape-button" data-shape="rectangle" title="Add Rectangle">
+                    <span class="shape-icon rectangle"></span>
+                </button>
+
+                <button class="shape-button" data-shape="circle" title="Add Circle">
+                    <span class="shape-icon circle"></span>
+                </button>
+
+                <button class="shape-button" data-shape="triangle" title="Add Triangle">
+                    <span class="shape-icon triangle"></span>
+                </button>
+
+                <button class="shape-button" data-shape="line" title="Add Line">
+                    <span class="shape-icon line"></span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Assets -->
+        <section class="creative-assets">
+
+            <h2>Assets</h2>
+
+            <div class="assets-grid">
+
+                <img src="assets/black_lines_1.png" alt="Lines_1" class="asset">
+                <img src="assets/black_lines_2.png" alt="Lines_2" class="asset">
+                <img src="assets/black_lines_3.png" alt="Lines_3" class="asset">
+                <img src="assets/black_lines_4.png" alt="Lines_4" class="asset">
+                <img src="assets/white_lines_1.png" alt="Lines_5" class="asset">
+                <img src="assets/white_lines_2.png" alt="Lines_6" class="asset">
+                <img src="assets/clouds_b&w.png" alt="Clouds" class="asset">
+                <img src="assets/coffee_cup.png" alt="Coffee_Cup" class="asset">
+                <img src="assets/friut_bowl_b&w.png" alt="Fruits" class="asset">
+                <img src="assets/graphity_wall.png" alt="Wall" class="asset">
+                <img src="assets/ink_circles.png" alt="Ink_Circle" class="asset">
+                <img src="assets/lady_sculpture.png" alt="Lady_Sculpture" class="asset">
+                <img src="assets/lavalamp.png" alt="Lava_Lamp" class="asset">
+                <img src="assets/nose.png" alt="Nose" class="asset">
+                <img src="assets/poster_1.png" alt="Poster_1" class="asset">
+                <img src="assets/poster_2.png" alt="Poster_2" class="asset">
+                <img src="assets/skulls_b&w.png" alt="Skulls" class="asset">
+                <img src="assets/wine_bottle.png" alt="Wine_Bottle" class="asset">
+
+            </div>
+
+        </section>
+
+        <!-- Textures -->
+        <section class="creative-assets">
+
+            <h2>Textures</h2>
+
+            <div class="assets-grid">
+
+                <img src="assets/tile_texture_white.png" alt="Texture_1" class="asset">
+                <img src="assets/tiles.png" alt="Texture_2" class="asset">
+                <img src="assets/tiles_2.png" alt="Texture_3" class="asset">
+                <img src="assets/tree_texture_white.png" alt="Texture_4" class="asset">
+                <img src="assets/wall_texture.png" alt="Texture_5" class="asset">
+
+            </div>
+
+        </section>
+
+        <!-- Contact Us -->
+        <p class="creative-contact">Contact us</p>
+        </aside>
+
+
+        <!-- Poster side -->
+        <section class="poster-workspace">
+
+            <div class="poster-toolbar">
+
+                <button id="deleteElement">Delete</button>
+
+                <button id="clearCanvas">Clear</button>
+
+                <button id="downloadPoster">Download</button>
+
+            </div>
+
+
+            <!-- Canvas -->
+            <div class="poster-canvas" id="posterCanvas">
+
+                <p id="canvasPlaceholder">
+                    Your poster
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="create.js"></script>
+    
+</body>
+</html>
