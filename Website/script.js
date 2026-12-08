@@ -1,4 +1,3 @@
-
 const hero = document.getElementById("hero");
 const gradientBg = document.getElementById("gradientBg");
 const blobs = document.querySelectorAll(".gradient-blob");
